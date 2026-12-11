@@ -1,0 +1,14 @@
+.checkout { overflow-wrap: anywhere; }
+.checkout .panel { margin-block: 1rem; }
+.checkout-totals { display: grid; grid-template-columns: 1fr auto; gap: .4rem 1rem; margin: 1rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); }
+.checkout-totals dd { margin: 0; text-align: end; font-variant-numeric: tabular-nums; }
+.checkout .ks-filter-actions { margin-top: 1rem; }
+.checkout .stack label:not(.ks-check) input, .checkout .stack select, .checkout .stack textarea { display: block; margin-top: .25rem; }
+.checkout .stack small { color: var(--muted); }
+.shipping-details { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem 1rem; }
+.shipping-details dd { margin: 0; }
+.return-list { list-style: none; padding: 0; margin-block: 0 1rem; }
+.return-list > li { border-top: 1px solid var(--line); padding-block: .85rem; }
+.return-list h3 { margin-bottom: .3rem; }
+.return-list p, .return-form p { margin-bottom: 0; }
+.return-form { max-width: 36rem; margin-bottom: 1rem; }

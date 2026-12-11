@@ -1,0 +1,34 @@
+.email-verification-card {
+  width: min(100%, 36rem);
+  margin-inline: auto;
+  gap: .85rem;
+}
+.email-verification-card h1 {
+  margin: 0;
+  max-width: 20ch;
+  color: var(--checkout-ink);
+  font-family: var(--checkout-display);
+  font-size: clamp(1.65rem, 3.8vw, 2.5rem);
+  letter-spacing: -.045em;
+  line-height: 1.08;
+}
+.email-verification-card strong { overflow-wrap: anywhere; }
+.email-verification-card .account-feedback { color: #772a1d; }
+.email-verification-form { width: min(100%, 25rem); }
+.email-verification-form .checkout-primary { justify-self: center; }
+.email-verification-code { text-align: start; }
+.email-verification-code small { display: block; margin-top: .35rem; color: var(--checkout-muted); font-size: .8rem; }
+.email-verification-content p { margin: 0; }
+.email-verification-link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  gap: .4rem;
+  color: var(--checkout-accent);
+  font-size: .88rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.email-verification-link svg { width: 1rem; height: 1rem; flex: none; }

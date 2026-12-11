@@ -1,0 +1,8 @@
+# cPanel'in eklediği Passenger ayarlarını koruyun. Bu bölüm yalnızca herkese
+# açık dizin içindir. Uygulama kaynağı ve SQL her zaman web kökünün dışındadır.
+<IfModule mod_authz_core.c>
+  <FilesMatch "(?i)^(\\.(?!well-known)|.*\\.(sql|env|log|pem|key|bak)$)">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+

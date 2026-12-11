@@ -1,0 +1,108 @@
+.account-order-returns { scroll-margin-top: 1rem; }
+.account-return-body { display: grid; gap: 1.1rem; overflow-wrap: anywhere; }
+.account-return-body h3, .account-return-card h4 {
+  color: var(--checkout-ink);
+  font-family: var(--checkout-display);
+  line-height: 1.35;
+}
+.account-return-body h3 { margin: 0 0 .55rem; font-size: 1.02rem; font-weight: 700; }
+.account-return-card h4 { margin: 0; font-size: .96rem; font-weight: 680; }
+.account-return-list { display: grid; gap: .6rem; margin: 0; padding: 0; list-style: none; }
+.account-return-card {
+  display: grid;
+  gap: .46rem;
+  min-width: 0;
+  padding: .77rem clamp(.73rem, 2vw, 1.05rem);
+  border: 1px solid var(--checkout-line);
+  border-radius: 10px;
+  background: #fff;
+}
+.account-return-body :is(.account-return-note, .account-return-notice, .account-return-meta) { margin: 0; }
+.account-return-note, .account-return-notice {
+  padding: .68rem .8rem;
+  border-radius: 8px;
+  background: var(--checkout-soft);
+  color: var(--checkout-muted);
+  font-size: .86rem;
+}
+.account-return-error { background: #faece8; color: #8a281c; }
+.account-return-error:focus { outline: 2px solid currentColor; outline-offset: 2px; }
+.account-return-success { background: #e8f3ea; color: #24553b; }
+.account-return-meta { color: var(--checkout-muted); font-size: .8rem; }
+.account-return-request-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem .8rem; }
+.account-return-status {
+  display: inline-block;
+  max-width: 100%;
+  padding: .2rem .55rem;
+  border-radius: 999px;
+  background: #f8efdc;
+  color: #754a15;
+  font-size: .75rem;
+  font-weight: 640;
+}
+.account-return-status:is([data-status="approved"], [data-status="received"]) { background: #e9eef6; color: #294d73; }
+.account-return-status[data-status="completed"] { background: #e8f3ea; color: #24553b; }
+.account-return-status[data-status="rejected"] { background: #faece8; color: #8a281c; }
+.account-return-card .shipping-details {
+  display: grid;
+  grid-template-columns: fit-content(45%) minmax(0, 1fr);
+  gap: .3rem .8rem;
+  margin: .18rem 0 0;
+  padding-top: .6rem;
+  border-top: 1px solid var(--checkout-line);
+  font-size: .8rem;
+}
+.account-return-card .shipping-details dt { color: var(--checkout-muted); font-weight: 550; }
+.account-return-card .shipping-details dd { margin: 0; white-space: pre-wrap; }
+.account-return-action { border-top: 1px solid var(--checkout-line); }
+.account-return-action summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  min-height: 44px;
+  border-radius: 5px;
+  color: var(--checkout-accent);
+  font-size: .86rem;
+  font-weight: 650;
+  cursor: pointer;
+  list-style: none;
+}
+.account-return-action summary::-webkit-details-marker { display: none; }
+.account-return-action summary:hover { text-decoration: underline; }
+.account-return-action summary::after {
+  content: '';
+  flex: none;
+  width: .48rem;
+  height: .48rem;
+  margin-inline: .2rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg) translateY(-.12rem);
+}
+.account-return-action[open] summary::after { transform: rotate(225deg) translateY(-.12rem); }
+.account-return-action .return-form { display: grid; gap: .65rem; margin: 0; padding: .15rem 0 .55rem; }
+.account-return-action label { display: grid; gap: .3rem; min-width: 0; color: var(--checkout-ink); font-size: .85rem; font-weight: 570; }
+.account-return-action :is(input:not([type="hidden"]), select, textarea) {
+  min-width: 0;
+  min-height: 44px;
+  width: 100%;
+  margin: 0;
+  padding: .48rem .65rem;
+  border: 1px solid #a9978c;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--checkout-ink);
+  font: inherit;
+  font-weight: 400;
+}
+.account-return-action input[type="number"] { max-width: 8rem; }
+.account-return-action textarea { min-height: 5.25rem; resize: vertical; }
+.account-return-action :is(:disabled, textarea[readonly]) { background: #f6f1ed; color: var(--checkout-muted); }
+.account-return-action .checkout-primary { justify-self: start; width: auto; }
+.account-return-action .checkout-primary:disabled { border-color: var(--checkout-line); cursor: default; }
+.account-return-action :is(summary, input, select, textarea, button):focus-visible { outline: 2px solid var(--checkout-accent); outline-offset: 2px; }
+
+@media (max-width: 540px) {
+  .account-return-action .checkout-primary { width: 100%; }
+}

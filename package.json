@@ -1,0 +1,28 @@
+{
+  "name": "kaya-sneakers",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "main": "app.js",
+  "engines": {
+    "node": "^22.13.0 || ^24.0.0"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env app.js",
+    "test": "node --test",
+    "payment:test": "node --env-file-if-exists=.env scripts/send-payment-notification.js",
+    "mail:process": "node --env-file-if-exists=.env scripts/process-order-mail.js",
+    "owner:create": "node --env-file-if-exists=.env scripts/create-owner.js",
+    "addresses:import": "node --env-file-if-exists=.env scripts/import-address-places.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/lexend": "5.3.1",
+    "@redis/client": "6.4.0",
+    "exceljs": "4.4.0",
+    "express": "5.3.0",
+    "google-auth-library": "11.3.4",
+    "image-size": "2.3.0",
+    "mysql2": "3.26.1",
+    "nodemailer": "10.6.6"
+  }
+}

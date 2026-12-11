@@ -1,0 +1,120 @@
+.payment-status-layout {
+  grid-template-areas: "result summary" "extra summary";
+  grid-template-rows: auto 1fr;
+  row-gap: 1rem;
+}
+.payment-result {
+  --result-accent: #7a4920;
+  --result-surface: #fbf0e2;
+  --result-icon-bg: #f1debf;
+  grid-area: result;
+  overflow: hidden;
+}
+.payment-result:is([data-payment-status="paid"], [data-payment-status="refunded"]) {
+  --result-accent: #31533e;
+  --result-surface: #edf4ed;
+  --result-icon-bg: #dceadd;
+}
+.payment-result:is([data-payment-status="failed"], [data-payment-status="cancelled"]) {
+  --result-accent: #873728;
+  --result-surface: #fbede8;
+  --result-icon-bg: #f2d9d0;
+}
+.payment-result-header {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(.85rem,2.5vw,1.3rem);
+  padding: clamp(1.15rem,3.4vw,2rem);
+  border-top: 3px solid var(--result-accent);
+  border-bottom: 1px solid var(--checkout-line);
+  background: var(--result-surface);
+}
+.payment-result-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: clamp(42px,6vw,58px);
+  aspect-ratio: 1;
+  border-radius: 13px;
+  background: var(--result-icon-bg);
+  color: var(--result-accent);
+}
+.payment-result-icon svg { width: 24px; height: 24px; }
+.payment-result-header h2 {
+  margin: .05rem 0 .42rem;
+  color: var(--result-accent);
+  font: 740 clamp(1.45rem,3vw,2.3rem)/1.12 var(--checkout-display);
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+}
+.payment-result-header p { max-width: 55ch; margin: 0; color: var(--checkout-ink); font-size: .88rem; }
+.payment-result-body { display: grid; gap: .95rem; padding-inline: clamp(1rem,3.4vw,2rem); }
+.payment-result-body .checkout-hold { margin: 0; }
+.payment-result-info, .payment-address-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr));
+  gap: .8rem 1rem;
+  margin: 0;
+}
+.payment-result-info dt, .payment-address-info dt { color: var(--checkout-muted); font-size: .75rem; font-weight: 550; }
+.payment-result-info dd, .payment-address-info dd { margin: .2rem 0 0; font-size: .88rem; overflow-wrap: anywhere; }
+.payment-result-info dd { font-variant-numeric: tabular-nums; font-weight: 610; }
+.payment-rejection-note {
+  grid-column: 1 / -1;
+  padding: .75rem .9rem;
+  border-inline-start: 3px solid var(--result-accent);
+  border-radius: 6px;
+  background: var(--result-surface);
+}
+.payment-rejection-note dt { color: var(--result-accent); font-weight: 680; }
+.payment-rejection-note dd { font-weight: 500; white-space: pre-wrap; }
+.payment-address-info dd { white-space: pre-line; }
+.payment-status-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
+.payment-status-actions .checkout-primary { width: auto; }
+.payment-status-secondary {
+  display: inline-flex;
+  gap: .45rem;
+  justify-content: center;
+  align-items: center;
+  min-height: 49px;
+  padding: .5rem .85rem;
+  border: 1px solid var(--checkout-line);
+  border-radius: 8px;
+  color: var(--checkout-ink);
+  text-decoration: none;
+  font: 650 .84rem/1.4 var(--checkout-display);
+}
+.payment-status-secondary:hover { background: var(--checkout-soft); }
+.payment-summary { grid-area: summary; }
+.payment-summary .checkout-review-totals { margin-bottom: 0; }
+.payment-summary .checkout-review-totals:has(> :only-child) { margin-top: 0; }
+.payment-summary .checkout-review-totals > :only-child { border: 0; }
+.payment-summary-empty { margin: 0 0 .8rem; color: var(--checkout-muted); font-size: .83rem; }
+.payment-status-extra { grid-area: extra; display: grid; gap: 1rem; }
+.payment-status-extra :is(#kargo-takibi,#iadeler) { scroll-margin-top: 1rem; }
+.payment-status-extra .panel {
+  padding: clamp(.9rem,2vw,1.36rem);
+  border-color: var(--checkout-line);
+  border-radius: 14px;
+  background: var(--checkout-paper);
+  font-size: .86rem;
+  overflow-wrap: anywhere;
+}
+.payment-status-extra .panel h2 {
+  margin: 0 0 .65rem;
+  font: 710 clamp(1.14rem,2vw,1.53rem)/1.2 var(--checkout-display);
+  letter-spacing: -.04em;
+}
+.payment-status-extra .panel > :last-child { margin-bottom: 0; }
+.payment-status-extra .shipping-details { padding-top: .75rem; border-top: 1px solid var(--checkout-line); }
+.payment-status-extra summary { min-height: 44px; padding-block: .65rem; cursor: pointer; }
+.payment-status-extra .return-form button { min-height: 44px; border-color: var(--checkout-accent); border-radius: 8px; background: var(--checkout-accent); }
+
+@media (max-width: 810px) {
+  .payment-status-layout { grid-template-areas: "result" "summary" "extra"; grid-template-rows: auto; }
+}
+@media (max-width: 460px) {
+  .payment-result-header { gap: .65rem; }
+  .payment-status-actions > *, .payment-status-actions .checkout-primary { width: 100%; }
+  .payment-summary .checkout-order-lines li { grid-template-columns: 44px minmax(0,1fr) fit-content(36%); }
+}
